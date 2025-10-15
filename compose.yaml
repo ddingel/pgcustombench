@@ -1,0 +1,13 @@
+services:
+  postgres:
+    image: 'postgres:18.0-alpine3.22'
+    environment:
+      - 'POSTGRES_DB=mydatabase'
+      - 'POSTGRES_PASSWORD=secret'
+      - 'POSTGRES_USER=myuser'
+    ports:
+      - '5432'
+    volumes:
+      - pg-data:/var/lib/postgresql/18/docker
+volumes:
+  pg-data:
